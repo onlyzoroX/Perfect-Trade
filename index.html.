@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfect trade</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080c16;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    background: #62e6b5;
+    color: #080c16;
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #94a3b8;
+}
+
+.card {
+    background: #111827;
+    border: 1px solid #26334a;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #cbd5e1;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    background: #080c16;
+    color: white;
+    border: 1px solid #26334a;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #62e6b5;
+}
+
+.currency-row {
+    display: grid;
+    grid-template-columns: 1fr 45px 1fr;
+    gap: 10px;
+    align-items: end;
+}
+
+.swap {
+    height: 46px;
+    border: none;
+    border-radius: 10px;
+    background: #62e6b5;
+    color: #080c16;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+button.convert {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    background: #62e6b5;
+    color: #080c16;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.result {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background: #080c16;
+    border: 1px solid #62e6b5;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.result h2 {
+    color: #62e6b5;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.result p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+#status {
+    text-align: center;
+    color: #94a3b8;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.contributors {
+    position: relative;
+    overflow: hidden;
+    margin-top: 20px;
+    padding: 24px;
+    border: 1px solid rgba(98, 230, 181, 0.22);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 100% 0, rgba(98, 230, 181, 0.12), transparent 42%),
+        linear-gradient(145deg, #141f2f, #0d1421);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.contributors-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.contributors-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid rgba(98, 230, 181, 0.25);
+    border-radius: 12px;
+    background: rgba(98, 230, 181, 0.1);
+    font-size: 19px;
+}
+
+.contributors h2 {
+    color: #62e6b5;
+    font-size: 20px;
+}
+
+.contributors-subtitle {
+    margin-top: 10px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.contributors-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+    list-style: none;
+    text-align: right;
+}
+
+.contributors-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 12px;
+    background: rgba(8, 12, 22, 0.55);
+    color: #f1f5f9;
+    font-size: 15px;
+    transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.contributors-list li:hover {
+    transform: translateY(-2px);
+    border-color: rgba(98, 230, 181, 0.45);
+    background: rgba(98, 230, 181, 0.06);
+}
+
+.contributor-number {
+    display: grid;
+    flex: 0 0 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(98, 230, 181, 0.12);
+    color: #62e6b5;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+@media(max-width: 400px) {
+    .card { padding: 16px; }
+    .currency-row { gap: 6px; }
+    select { padding: 12px 5px; font-size: 12px; }
+    .contributors { padding: 20px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">P</div>
+    <h1>Perfect trade</h1>
+    <p>Simple • Fast • Currency Converter</p>
+</header>
+
+<div class="card">
+
+    <label>Amount</label>
+    <input type="number" id="amount" value="1" min="0" step="any">
+
+    <div class="currency-row">
+
+        <div>
+            <label>From</label>
+            <select id="from"></select>
+        </div>
+
+        <button class="swap" onclick="swap()">⇄</button>
+
+        <div>
+            <label>To</label>
+            <select id="to"></select>
+        </div>
+
+    </div>
+
+    <button class="convert" onclick="convert()">
+        Convert Currency
+    </button>
+
+    <div class="result" id="result">
+        <p>Converted Amount</p>
+        <h2 id="converted">0</h2>
+        <p id="rate"></p>
+    </div>
+
+    <p id="status">Loading currencies...</p>
+
+</div>
+
+<footer>
+    Perfect trade © 2026
+    <br><br>
+    Exchange rates provided by ExchangeRate-API
+</footer>
+
+<section class="contributors" lang="ar" dir="rtl" aria-labelledby="contributors-title">
+    <div class="contributors-heading">
+        <span class="contributors-icon" aria-hidden="true">✨</span>
+        <h2 id="contributors-title">إعداد وتطوير</h2>
+    </div>
+    <p class="contributors-subtitle">بكل فخر، فريق العمل</p>
+
+    <ul class="contributors-list">
+        <li><span class="contributor-number" aria-hidden="true">01</span>مهدي برقان</li>
+        <li><span class="contributor-number" aria-hidden="true">02</span>عبد الرحمن ابو صغيرة</li>
+        <li><span class="contributor-number" aria-hidden="true">03</span>يوسف مفيد</li>
+    </ul>
+</section>
+
+</div>
+
+<script>
+
+const API = "https://open.er-api.com/v6/latest";
+
+const from = document.getElementById("from");
+const to = document.getElementById("to");
+const amount = document.getElementById("amount");
+const status = document.getElementById("status");
+const result = document.getElementById("result");
+const currencyNames = new Intl.DisplayNames(["ar"], { type: "currency" });
+
+const arabicNames = {
+    JOD: "الدينار الأردني",
+    USD: "الدولار الأمريكي",
+    EUR: "اليورو",
+    SAR: "الريال السعودي",
+    AED: "الدرهم الإماراتي",
+    GBP: "الجنيه الإسترليني",
+    KWD: "الدينار الكويتي",
+    QAR: "الريال القطري",
+    EGP: "الجنيه المصري",
+    TRY: "الليرة التركية",
+    IQD: "الدينار العراقي",
+    BHD: "الدينار البحريني",
+    OMR: "الريال العماني",
+    CHF: "الفرنك السويسري",
+    CAD: "الدولار الكندي",
+    AUD: "الدولار الأسترالي",
+    CNY: "اليوان الصيني",
+    JPY: "الين الياباني"
+};
+
+async function loadCurrencies() {
+
+    try {
+
+        const response = await fetch(API + "/USD");
+
+        if (!response.ok) throw new Error();
+
+        const data = await response.json();
+        if (data.result !== "success") throw new Error();
+
+        const sorted = Object.keys(data.rates)
+            .sort((a, b) => a.localeCompare(b));
+
+        sorted.forEach(code => {
+
+            const option1 = document.createElement("option");
+            option1.value = code;
+            option1.textContent =
+                code + " - " + (arabicNames[code] || currencyNames.of(code));
+
+            const option2 = option1.cloneNode(true);
+
+            from.appendChild(option1);
+            to.appendChild(option2);
+
+        });
+
+        from.value = "USD";
+        to.value = "JOD";
+
+        status.textContent = "Ready to convert!";
+
+    } catch (error) {
+
+        status.textContent =
+            "Failed to load currencies. Check your internet.";
+
+    }
+
+}
+
+async function convert() {
+
+    const value = Number(amount.value);
+    const base = from.value;
+    const target = to.value;
+
+    if (!Number.isFinite(value) || value < 0) {
+        status.textContent = "Enter a valid amount.";
+        result.style.display = "none";
+        return;
+    }
+
+    if (!base || !target) return;
+
+    if (base === target) {
+        showResult(value, 1, base, target);
+        status.textContent = "Conversion completed!";
+        return;
+    }
+
+    status.textContent = "Converting...";
+    result.style.display = "none";
+
+    try {
+
+        const response = await fetch(`${API}/${base}`);
+
+        if (!response.ok) throw new Error();
+
+        const data = await response.json();
+        if (data.result !== "success") throw new Error();
+
+        const exchangeRate = data.rates[target];
+        if (!Number.isFinite(exchangeRate)) throw new Error();
+
+        const convertedValue = value * exchangeRate;
+
+        showResult(
+            convertedValue,
+            exchangeRate,
+            base,
+            target
+        );
+
+        status.textContent = "Rate updated: " + data.time_last_update_utc;
+
+    } catch (error) {
+
+        status.textContent =
+            "Conversion failed. Try again.";
+
+    }
+
+}
+
+function showResult(value, rate, base, target) {
+
+    result.style.display = "block";
+
+    document.getElementById("converted").textContent =
+        new Intl.NumberFormat(undefined, {
+            maximumFractionDigits: 4
+        }).format(value) + " " + target;
+
+    document.getElementById("rate").textContent =
+        "1 " + base + " = " +
+        new Intl.NumberFormat(undefined, {
+            maximumFractionDigits: 6
+        }).format(rate) + " " + target;
+
+}
+
+function swap() {
+
+    const oldFrom = from.value;
+
+    from.value = to.value;
+    to.value = oldFrom;
+
+    if (from.value && to.value) {
+        convert();
+    }
+
+}
+
+amount.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") convert();
+});
+
+loadCurrencies();
+
+</script>
+
+</body>
+</html>
