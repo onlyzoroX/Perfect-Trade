@@ -296,17 +296,21 @@ footer {
 </footer>
 
 <section class="contributors" lang="ar" dir="rtl" aria-labelledby="contributors-title">
+
     <div class="contributors-heading">
         <span class="contributors-icon" aria-hidden="true">✨</span>
         <h2 id="contributors-title">إعداد وتطوير</h2>
     </div>
+
     <p class="contributors-subtitle">بكل فخر، فريق العمل</p>
 
     <ul class="contributors-list">
         <li><span class="contributor-number" aria-hidden="true">01</span>مهدي برقان</li>
         <li><span class="contributor-number" aria-hidden="true">02</span>عبد الرحمن ابو صغيرة</li>
         <li><span class="contributor-number" aria-hidden="true">03</span>يوسف مفيد</li>
+        <li><span class="contributor-number" aria-hidden="true">04</span>نايف عطون</li>
     </ul>
+
 </section>
 
 </div>
@@ -320,6 +324,7 @@ const to = document.getElementById("to");
 const amount = document.getElementById("amount");
 const status = document.getElementById("status");
 const result = document.getElementById("result");
+
 const currencyNames = new Intl.DisplayNames(["ar"], { type: "currency" });
 
 const arabicNames = {
@@ -344,23 +349,23 @@ const arabicNames = {
 };
 
 async function loadCurrencies() {
-
     try {
-
         const response = await fetch(API + "/USD");
 
         if (!response.ok) throw new Error();
 
         const data = await response.json();
+
         if (data.result !== "success") throw new Error();
 
         const sorted = Object.keys(data.rates)
             .sort((a, b) => a.localeCompare(b));
 
         sorted.forEach(code => {
-
             const option1 = document.createElement("option");
+
             option1.value = code;
+
             option1.textContent =
                 code + " - " + (arabicNames[code] || currencyNames.of(code));
 
@@ -368,7 +373,6 @@ async function loadCurrencies() {
 
             from.appendChild(option1);
             to.appendChild(option2);
-
         });
 
         from.value = "USD";
@@ -377,16 +381,12 @@ async function loadCurrencies() {
         status.textContent = "Ready to convert!";
 
     } catch (error) {
-
         status.textContent =
             "Failed to load currencies. Check your internet.";
-
     }
-
 }
 
 async function convert() {
-
     const value = Number(amount.value);
     const base = from.value;
     const target = to.value;
@@ -409,15 +409,16 @@ async function convert() {
     result.style.display = "none";
 
     try {
-
         const response = await fetch(`${API}/${base}`);
 
         if (!response.ok) throw new Error();
 
         const data = await response.json();
+
         if (data.result !== "success") throw new Error();
 
         const exchangeRate = data.rates[target];
+
         if (!Number.isFinite(exchangeRate)) throw new Error();
 
         const convertedValue = value * exchangeRate;
@@ -432,16 +433,12 @@ async function convert() {
         status.textContent = "Rate updated: " + data.time_last_update_utc;
 
     } catch (error) {
-
         status.textContent =
             "Conversion failed. Try again.";
-
     }
-
 }
 
 function showResult(value, rate, base, target) {
-
     result.style.display = "block";
 
     document.getElementById("converted").textContent =
@@ -454,11 +451,9 @@ function showResult(value, rate, base, target) {
         new Intl.NumberFormat(undefined, {
             maximumFractionDigits: 6
         }).format(rate) + " " + target;
-
 }
 
 function swap() {
-
     const oldFrom = from.value;
 
     from.value = to.value;
@@ -467,7 +462,6 @@ function swap() {
     if (from.value && to.value) {
         convert();
     }
-
 }
 
 amount.addEventListener("keydown", function(event) {
@@ -480,3 +474,4 @@ loadCurrencies();
 
 </body>
 </html>
+
